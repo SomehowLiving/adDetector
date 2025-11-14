@@ -1,0 +1,395 @@
+/* Ad-Detector Extension Styles */
+
+.ad-detector-badge {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ad-detector-badge-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fbbf24;
+  color: #000;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.ad-detector-badge-content:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.ad-detector-badge-settings {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.ad-detector-badge-settings:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.ad-detector-pulse {
+  animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.ad-detector-panel {
+  position: fixed;
+  top: 4rem;
+  right: 1rem;
+  width: 20rem;
+  max-height: 24rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 0.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  z-index: 9998;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+html[dark] .ad-detector-panel {
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ad-detector-panel-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+html[dark] .ad-detector-panel-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.ad-detector-panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ad-detector-panel-content {
+  padding: 0.75rem;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.ad-detector-segment {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+html[dark] .ad-detector-segment {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ad-detector-segment:last-child {
+  margin-bottom: 0;
+}
+
+.ad-detector-segment-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.ad-detector-segment-time {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.25rem;
+}
+
+html[dark] .ad-detector-segment-time {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ad-detector-segment-confidence {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+html[dark] .ad-detector-segment-confidence {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ad-detector-jump-btn {
+  width: 100%;
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ad-detector-jump-btn:hover {
+  background: #059669;
+}
+
+.ad-detector-markers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.ad-detector-marker {
+  position: absolute;
+  height: 100%;
+  background: #fbbf24;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ad-detector-skip-button {
+  position: fixed;
+  bottom: 5rem;
+  right: 1rem;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ad-detector-skip-content {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.ad-detector-skip-info {
+  color: white;
+}
+
+.ad-detector-skip-sponsor {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.ad-detector-skip-time {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ad-detector-skip-action {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ad-detector-skip-action:hover {
+  background: #059669;
+}
+
+.ad-detector-skip-dismiss {
+  background: transparent;
+  color: white;
+  border: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.25rem;
+}
+
+.ad-detector-skip-dismiss:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ad-detector-settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.ad-detector-settings-card {
+  background: white;
+  border-radius: 0.5rem;
+  width: 90%;
+  max-width: 28rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+html[dark] .ad-detector-settings-card {
+  background: #1a1a1a;
+  color: white;
+}
+
+.ad-detector-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+html[dark] .ad-detector-settings-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.ad-detector-settings-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ad-detector-settings-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: inherit;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: background 0.2s;
+}
+
+.ad-detector-settings-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+html[dark] .ad-detector-settings-close:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ad-detector-settings-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ad-detector-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ad-detector-setting-info {
+  flex: 1;
+}
+
+.ad-detector-setting-info label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.ad-detector-setting-info span {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+html[dark] .ad-detector-setting-info span {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ad-detector-setting input[type="checkbox"] {
+  width: 2.5rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+
+.ad-detector-setting select {
+  padding: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.375rem;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+html[dark] .ad-detector-setting select {
+  background: #2a2a2a;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.ad-detector-settings-save {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  margin: 0 1.5rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ad-detector-settings-save:hover {
+  background: #2563eb;
+}
