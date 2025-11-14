@@ -1,0 +1,155 @@
+A. Browser Extension
+Runs on YouTube pages.
+Collects:
+Video ID
+Page metadata
+User requests recommendations
+Sends to backend API
+Includes:
+Injected overlay for “Sponsor detected: skip to 5:12”
+Sends requests on button click
+
+B. Backend API Gateway
+You can use:
+FastAPI (best choice)
+Node.js (if you prefer JS stack)
+Responsibilities:
+Receive video ID
+Fetch metadata from YouTube API
+Manage async tasks
+Store results in cache (Redis)
+
+C. ASR Processor (Whisper)
+Used when:
+No subtitles exist
+Twitch stream
+Non-English audio
+Accuracy upgrade needed
+Options:
+Groq Whisper = FAST + cheap
+OpenAI Whisper = more accurate
+Whisper v3/v4 self-hosted
+Outputs:
+[
+  { start: 12.4, text: "Thanks to our sponsor Audible" },
+  ...
+]
+
+
+D. Video Metadata Analyzer
+Uses:
+YouTube Data API v3
+Extracts:
+Title
+Description
+Pinned comment
+Tags
+Affiliate links
+“Includes Paid Promotion” flag
+Video chapters
+
+E. NLP Analyzer
+Three components:
+1. BERT-base-NER
+Extracts:
+Brand names
+Company entities
+Product names
+Example output:
+[ { entity: "PRODUCT", text: "Audible" }, ... ]
+
+2. Sponsor Phrase Classifier
+Rule-based:
+“sponsored by”
+“use my code”
+affiliate links
+“paid partnership”
+ML-based:
+Binary classifier on sentence-level context
+3. Pattern/Link Analysis
+Detects:
+URLs containing sponsor domains
+Coupon codes
+Amazon affiliate tags
+
+F. Video Frame Analyzer
+Uses:
+YOLOv8 Tiny for logo detection
+Optional CLIP-based image classification
+Purpose:
+Detect on-screen products
+Detect sponsor logos during spoken ad
+Cross-reference brand from image + transcript + metadata
+Output example:
+[
+  { brand: "NordVPN", timestamp: 14.3 },
+  { brand: "Honey", timestamp: 9.1 }
+]
+
+
+G. Fusion Engine (GPT-5.1)
+This is the brain.
+It takes combined signals:
+{
+  transcript: [...],
+  ner_entities: [...],
+  sponsor_phrases: [...],
+  logo_detections: [...],
+  metadata: {...},
+  affiliate_links: [...],
+  yt_paid_promo_flag: true/false
+}
+
+GPT-5.1 outputs final structured data:
+{
+  "ads": [
+    { "start": 9, "end": 27, "sponsor": "Audible" }
+  ],
+  "sponsor_disclosure": true,
+  "chapters": [...],
+  "confidence": 0.97
+}
+
+
+🔄 3. End-to-End Data Flow
+Step 1 — Extension detects YouTube video
+Extracts video ID
+Sends to backend: /detectSponsor?videoId=XYZ
+
+Step 2 — Backend fetches metadata
+YouTube API title, description, comments
+Checks “Paid Promotion” flag
+
+Step 3 — Get transcript
+If YouTube captions exist → use them
+Else → run Whisper ASR
+
+Step 4 — NLP Processing
+Run NER
+Run sponsor phrase detection
+Detect coupon codes
+Extract brand/product mentions
+
+Step 5 — Visual Analysis
+Sample frames every 0.5 seconds
+Run YOLOv8 Tiny for logos
+Run CLIP for product classification
+
+Step 6 — Fusion Engine (GPT-5.1)
+GPT takes:
+Transcript
+Metadata
+Detected logos
+Detected brands
+Sponsorship cues
+Affiliate links
+And outputs:
+Sponsor presence
+Sponsor name
+Start/end timestamp
+Confidence
+
+Step 7 — Return results to extension
+Extension highlights timeline
+Shows “Skip ad to 5:13”
+Optionally auto-clicks skip
